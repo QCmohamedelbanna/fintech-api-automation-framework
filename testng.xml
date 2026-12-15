@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="FinTech API Suite">
+    <test name="Lending decision engine">
+        <classes>
+            <class name="com.elbanna.qa.runners.TestRunner"/>
+        </classes>
+    </test>
+</suite>
