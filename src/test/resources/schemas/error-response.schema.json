@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "API error response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "error", "violations"],
+  "properties": {
+    "status": { "type": "integer", "minimum": 400, "maximum": 599 },
+    "error": {
+      "enum": ["VALIDATION_FAILED", "MALFORMED_JSON", "NOT_FOUND", "METHOD_NOT_ALLOWED", "INTERNAL_ERROR"]
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "code"],
+        "properties": {
+          "field": { "type": "string" },
+          "code": { "enum": ["REQUIRED", "INVALID_FORMAT", "OUT_OF_RANGE"] }
+        }
+      }
+    }
+  }
+}
