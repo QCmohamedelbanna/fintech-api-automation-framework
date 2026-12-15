@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Loan decision response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["applicationId", "nationalId", "decision", "reasons", "decidedAt"],
+  "properties": {
+    "applicationId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "nationalId": { "type": "string", "pattern": "^[12][0-9]{9}$" },
+    "decision": { "enum": ["APPROVED", "COUNTER_OFFER", "REFER", "REJECTED"] },
+    "reasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "AGE_OUT_OF_RANGE", "INCOME_BELOW_MINIMUM", "BUREAU_UNAVAILABLE", "NO_CREDIT_HISTORY",
+          "ACTIVE_DEFAULT", "LOW_CREDIT_SCORE", "MANUAL_REVIEW_SCORE",
+          "DBR_LIMIT_EXCEEDED", "INSUFFICIENT_AFFORDABILITY"
+        ]
+      }
+    },
+    "approvedAmount": { "type": ["number", "null"], "minimum": 5000 },
+    "monthlyInstallment": { "type": ["number", "null"], "minimum": 0 },
+    "dbr": { "type": ["number", "null"], "minimum": 0 },
+    "maxDbr": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "existingObligations": { "type": ["number", "null"], "minimum": 0 },
+    "bureauScore": { "type": ["integer", "null"] },
+    "decidedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" }
+  }
+}
